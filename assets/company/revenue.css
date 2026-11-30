@@ -1,0 +1,27 @@
+.revenue-home .site-header .nav{gap:18px}
+.revenue-home .site-header nav{gap:clamp(8px,1.5vw,20px)}
+.revenue-home .site-header nav a{white-space:nowrap}
+.revenue-hero{background:linear-gradient(132deg,#0b1a2d 5%,#173655 86%)}
+.revenue-hero .hero-layout{gap:clamp(25px,5vw,75px)}
+.revenue-hero h1{max-width:12ch}
+.revenue-hero .hero-photo img{aspect-ratio:1.45;object-fit:cover}
+.revenue-hero .hero-copy p:not(.eyebrow){max-width:44ch}
+.inline-links{display:flex;flex-wrap:wrap;gap:10px 18px}
+.concierge-section{background:#edf4f9}
+.concierge{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,4vw,60px)}
+.concierge-card{border:1px solid #c9d8e4;border-radius:14px;background:#fff;padding:24px}
+.concierge-card label{display:block;font-weight:750;margin-bottom:8px}
+.concierge-card select{width:100%;padding:10px;background:#fff;color:#10233c;border:1px solid #8ca2b7;border-radius:8px;font:inherit}
+.concierge-card .actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#route-secondary[hidden]{display:none}
+.revenue-home #authors .author-profile img{height:100%;width:100%;object-fit:cover;object-position:center 34%}
+.revenue-close{background:#10233c;color:#fff}
+.revenue-close h2,.revenue-close p{color:#fff}
+.revenue-close .actions{display:flex;flex-wrap:wrap;gap:12px}
+.revenue-close .button.light{background:#fff;color:#10233c}
+.revenue-close .button.ghost{border:1px solid #d7e2ee;color:#fff}
+@media(max-width:800px){.revenue-home .site-header .nav{flex-wrap:wrap;gap:9px 14px}.revenue-home .site-header nav{display:flex;order:3;width:100%;flex-wrap:wrap}.revenue-home .site-header .button{margin-left:auto}.concierge{grid-template-columns:1fr}}
+@media(max-width:560px){.revenue-home #authors .author-profile img{max-height:300px}}
+.about-wordmark{width:min(310px,100%);height:auto;display:block;margin:0 0 14px}
+
+.pilot-section{background:#eef5fb}.pilot-price strong{font-size:2.3rem;line-height:1.1}
