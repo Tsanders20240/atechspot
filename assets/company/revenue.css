@@ -25,3 +25,10 @@
 .about-wordmark{width:min(310px,100%);height:auto;display:block;margin:0 0 14px}
 
 .pilot-section{background:#eef5fb}.pilot-price strong{font-size:2.3rem;line-height:1.1}
+
+.revenue-home .site-header .brand .full-brand-logo{display:block;width:clamp(142px,17vw,218px);height:auto;object-fit:contain}
+.revenue-home .site-header .nav{flex-wrap:wrap}
+.revenue-home .site-header nav{flex:1 1 auto;flex-wrap:wrap;justify-content:center}
+.revenue-home #authors{scroll-margin-top:120px}
+.revenue-home #authors .eyebrow{margin-bottom:8px}
+@media (max-width:800px){.revenue-home .site-header nav{flex-basis:100%;justify-content:flex-start}}

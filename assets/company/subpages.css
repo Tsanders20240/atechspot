@@ -28,3 +28,5 @@
 @media(max-width:700px){.hero-grid,.concierge{grid-template-columns:1fr}.hero-visual{aspect-ratio:1.45}.concierge{gap:12px}.concierge-card{padding:18px}.page-intro{padding:38px 0}.hero h1{max-width:12ch}}
 @media(max-width:390px){.nav-cta{max-width:135px}.nav .brand{gap:8px}}
 .brand-mark{display:block;width:48px;height:38px;object-fit:contain}
+
+.brand .full-brand-logo{display:block;width:clamp(142px,17vw,204px);height:auto;object-fit:contain}
