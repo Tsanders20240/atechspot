@@ -1,0 +1,45 @@
+.journey-app .page,
+.journey-data-recovery { background: #fff; color: #122641; }
+
+.journey-app .hub-header,
+.journey-data-recovery .hub-header { background: #fff; color: #122641; }
+
+.journey-app .app-hero,
+.journey-data-recovery .data-hero { background: #f7f4ec; border-color: #d7dfe7; }
+
+.journey-app .app-hero h1,
+.journey-data-recovery .data-hero h1 {
+  font: 500 clamp(2.65rem, 6vw, 5.2rem)/1.07 Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
+}
+
+.journey-app main h2,
+.journey-data-recovery main h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+
+.journey-app .split-band,
+.journey-data-recovery .mist { background: #edf4f9; border-color: #d7dfe7; }
+
+.journey-app .app-card,
+.journey-app .panel,
+.journey-app .process article,
+.journey-app .support,
+.journey-app .support-list span { background: #fff; border-color: #d7dfe7; }
+
+.journey-app .app-console { color: #fff; background: #122641; border-color: #28516e; }
+.journey-app main :is(p, li) { color: #485669; }
+.journey-app .app-console :is(.console-top, .metric span, .flow-list div, .flow-list b) { color: #e0effa; }
+.journey-app :is(.app-card small, .process b, .section-kicker),
+.journey-data-recovery .data-hero .eyebrow { color: #a72b36; }
+.journey-app .app-card a { color: #28516e; }
+
+.journey-app main .btn-primary,
+.journey-data-recovery main .btn-primary,
+.journey-data-recovery main .button.primary { background: #122641; border-color: #122641; color: #fff; }
+.journey-app main .btn-ghost { color: #122641; border-color: #8794a3; background: transparent; }
+
+.journey-data-recovery {
+  --ink: #122641;
+  --navy: #122641;
+  --cream: #f7f4ec;
+  --mist: #edf4f9;
+}
