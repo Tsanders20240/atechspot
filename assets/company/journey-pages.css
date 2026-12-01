@@ -1,0 +1,83 @@
+.journey-page {
+  --sys-bg: #fff;
+  --sys-panel: #fff;
+  --sys-panel2: #f7f4ec;
+  --sys-line: #d7dfe7;
+  --sys-text: #122641;
+  --sys-muted: #485669;
+  --sys-cyan: #a72b36;
+  --sys-paper: #edf4f9;
+  --sys-ink: #122641;
+  color: var(--sys-text);
+  background: var(--sys-bg);
+}
+
+.journey-page .hub-header { background: #fff; color: var(--sys-ink); }
+.journey-page .hub-nav { padding: 0; }
+.journey-page .sys-hero,
+.journey-page .intake-hero { background: var(--paper); color: var(--sys-ink); border-color: var(--sys-line); }
+
+.journey-page h1,
+.journey-page .sys-hero h1,
+.journey-page .intake-hero h1 {
+  max-width: 23ch;
+  font: 500 clamp(2.6rem, 6vw, 5.35rem)/1.07 Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
+}
+
+.journey-page h1 em { color: inherit; }
+.journey-page .sys-hero h1 em,
+.journey-page .intake-hero h1 em { color: inherit; }
+.journey-page .sys-hero p,
+.journey-page .intake-hero p { color: var(--sys-muted); }
+
+.journey-page .btn-primary { background: var(--sys-ink); border-color: var(--sys-ink); color: #fff; }
+.journey-page .btn-primary:hover { background: #28516e; border-color: #28516e; }
+.journey-page .sys-hero .btn-ghost { color: var(--sys-ink); background: transparent; border-color: #8794a3; }
+.journey-page .sys-form-shell { border-top-color: var(--sys-ink); }
+.journey-page .booking-step,
+.journey-page .booking-warning,
+.journey-page .summary-note { background: var(--wash); border-color: var(--sys-line); color: var(--sys-muted); }
+.journey-page .booking-step b,
+.journey-page .booking-step span,
+.journey-page .booking-warning strong,
+.journey-page .summary-note strong,
+.journey-page .booking-choice b { color: var(--sys-ink); }
+.journey-page .booking-choice small,
+.journey-page .booking-card small,
+.journey-page .section-number { color: var(--accent); }
+.journey-intake .intake-path,
+.journey-intake .intake-path span { border-color: var(--sys-line); color: var(--sys-muted); }
+.journey-intake .intake-path b { color: var(--accent); }
+.journey-intake .intake-progress i,
+.journey-intake .intake-rail li.active > span { background: #28516e; border-color: #85aecb; box-shadow: none; }
+
+.journey-one-stop {
+  --bg: #fff;
+  --panel: #fff;
+  --line: #d7dfe7;
+  --ink: #122641;
+  --muted: #485669;
+  --accent: #28516e;
+}
+
+.journey-one-stop header .brand img { display: block; width: clamp(130px, 20vw, 215px); height: auto; }
+.journey-one-stop .hero { background: #f7f4ec; }
+.journey-one-stop .section:nth-of-type(even),
+.journey-one-stop .tags li { background: #edf4f9; }
+.journey-one-stop .journey,
+.journey-one-stop .sticky,
+.journey-one-stop input,
+.journey-one-stop select,
+.journey-one-stop textarea,
+.journey-one-stop form { background: #fff; }
+.journey-one-stop .button:not(.secondary),
+.journey-one-stop .chips button[aria-pressed="true"] { color: #fff; }
+.journey-one-stop .sticky { box-shadow: 0 8px 24px #12264122; }
+
+.journey-preview-message {
+  padding: .95rem 1rem;
+  background: #edf4f9;
+  color: #122641;
+  text-align: center;
+}
