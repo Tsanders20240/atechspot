@@ -40,7 +40,19 @@ jobs:
           node --check Ecosystem-Gateway-Website/worker.js
           jq -e '.routes | length == 10' Ecosystem-Gateway-Website/wrangler.jsonc >/dev/null
 
-      - name: Deploy shared customer operations gateway
+      - name: Publish gateway code on push
+        if: github.event_name == 'push'
+        working-directory: Ecosystem-Gateway-Website
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Publish code without applying domain or trigger configuration.
+          tag="push-${GITHUB_SHA:0:12}-${GITHUB_RUN_ATTEMPT}"
+          npx --yes wrangler@latest versions upload --tag "$tag"
+          npx --yes wrangler@latest versions deploy --version-tag "$tag" --percentage 100 --yes
+
+      - name: Deploy gateway and route configuration on manual runs
+        if: github.event_name == 'workflow_dispatch'
         working-directory: Ecosystem-Gateway-Website
         run: npx --yes wrangler@latest deploy
 
@@ -97,6 +109,7 @@ jobs:
           echo "EIGHT_SHARED_SYSTEMS=GREEN"
 
       - name: Attach Ops hostname to existing Ops Worker
+        if: github.event_name == 'workflow_dispatch'
         continue-on-error: true
         shell: bash
         run: |
