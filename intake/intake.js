@@ -14,26 +14,39 @@
   let sending=false;
 
   const query=new URLSearchParams(location.search);
-  const teamSizeGroup = document.getElementById('computerTeamSize');
-  const teamSizeField = teamSizeGroup?.querySelector('select');
+  const computerQuoteTopic = 'Business Computer Sales and Setup';
+  const goal = form.elements.namedItem('Topic');
+  const setupFields = document.getElementById('computerSetupFields');
+  const teamSizeField = form.elements.namedItem('Computer Team Size');
   const requestedTeamSize = query.get('team_size');
-  const selectedSizeOption = [...(teamSizeField?.options ?? [])].find(option => option.value === requestedTeamSize);
-  const selectedTopic = query.get('topic') || (selectedSizeOption ? 'Business Computer Sales and Setup' : null);
+  const selectedSizeOption = [...teamSizeField.options].find(option => option.value && option.value === requestedTeamSize);
+  const selectedTopic = query.get('topic') || (selectedSizeOption ? computerQuoteTopic : null);
 
-  if (selectedSizeOption) {
-    teamSizeGroup.hidden = false;
-    teamSizeField.disabled = false;
-    teamSizeField.value = selectedSizeOption.value;
-    const businessPath = form.querySelector('input[name="Ecosystem Path"][value="Business and Professional Services"]');
-    if (businessPath) businessPath.checked = true;
+  if (selectedSizeOption) teamSizeField.value = selectedSizeOption.value;
+
+  function isComputerQuote() {
+    return goal.value === computerQuoteTopic;
   }
+
+  function updateSetupFields() {
+    const active = isComputerQuote();
+    setupFields.hidden = !active;
+    for (const control of setupFields.querySelectorAll('input, select')) control.disabled = !active;
+    document.getElementById('projectDetailsLabel').textContent = active
+      ? 'What equipment and setup do you need?'
+      : 'What are you trying to build, fix or grow?';
+    form.elements.namedItem('Message').placeholder = active
+      ? 'Tell us what the computers will be used for and any software, monitors, data transfer, or installation you need.'
+      : 'Describe the situation, what you have already tried and what is currently getting in the way.';
+    submit.textContent = active ? 'Send Computer Quote Request →' : 'Send My Request →';
+  }
+
   const supportPath=form.querySelector('input[name="Ecosystem Path"][value="Technical Support and Troubleshooting"]');
   if(selectedTopic==='Remote Technical Support'&&supportPath)supportPath.checked=true;
   if(selectedTopic){
-    const goal=form.querySelector('select[name="Topic"]');
     const option=[...goal.options].find(item=>item.value.toLowerCase()===selectedTopic.toLowerCase());
     if(option)goal.value=option.value;
-    if(option?.value.startsWith('Launch a new business')){
+    if(isComputerQuote() || option?.value.startsWith('Launch a new business')){
       const start=form.querySelector('input[name="Ecosystem Path"][value="Business and Professional Services"]');
       if(start)start.checked=true;
     }
@@ -59,6 +72,16 @@
     const heroCopy=document.querySelector('.intake-hero p');
     if(heroCopy)heroCopy.textContent='Tell us about your tech issue or new business idea. We will review it and recommend a practical next step before any paid work begins.';
   }
+
+  if (isComputerQuote()) {
+    form.elements.namedItem('Primary Business Outcome').value = 'Equip staff with business computers';
+    const heroTitle = document.querySelector('.intake-hero h1');
+    const heroCopy = document.querySelector('.intake-hero p');
+    if (heroTitle) heroTitle.textContent = 'Request an itemized computer setup quote.';
+    if (heroCopy) heroCopy.textContent = 'Tell us what your team needs and when. We’ll review equipment, installation, and accessories before preparing your quote.';
+  }
+  goal.addEventListener('change', updateSetupFields);
+  updateSetupFields();
 
   // Always use the production same-origin API. Never hand the lead off to a mail client.
   form.dataset.endpoint='/api/intake';
@@ -96,8 +119,13 @@
     document.getElementById('recommendationTitle').textContent=rec[0];
     document.getElementById('recommendationCopy').textContent=rec[1];
     const rows=[['Ecosystem path',value('Ecosystem Path')],['Primary goal',value('Topic')],['Main outcome',value('Primary Business Outcome')],['Current stage',value('Current Stage')],['Timeline',value('Preferred Timeframe')],['Investment',value('Budget Range')],['Support preference',value('Preferred Support')],['Client',value('Full Name')],['Business',value('Business or Organization')||'Not provided'],['Email',value('Email')],['Phone',value('Phone')]];
-    if (teamSizeField && !teamSizeField.disabled) {
-      rows.splice(2, 0, ['Team size for computer setup', teamSizeField.selectedOptions[0].textContent]);
+    if (isComputerQuote()) {
+      rows.splice(2, 0,
+        ['Team size', teamSizeField.value ? teamSizeField.selectedOptions[0].textContent : 'Not provided'],
+        ['Number of devices', value('Device Count')],
+        ['Setup location', value('Setup Location')],
+        ['Equipment and setup needs', value('Message')]
+      );
     }
     document.getElementById('intakeReview').innerHTML=rows.map(row=>'<div><small>'+row[0]+'</small><b>'+safe(row[1])+'</b></div>').join('');
   }
@@ -124,10 +152,10 @@
     submit.disabled=true;
     submit.setAttribute('aria-busy','true');
     submit.textContent='Sending securely…';
-    if(status){status.textContent='Sending your assessment securely to ATechSpot…';status.removeAttribute('data-error')}
+    if(status){status.textContent=isComputerQuote()?'Sending your computer setup quote request…':'Sending your assessment securely to ATechSpot…';status.removeAttribute('data-error')}
 
     const payload=Object.fromEntries(new FormData(form).entries());
-    if (teamSizeField && !teamSizeField.disabled) {
+    if (isComputerQuote() && teamSizeField.value) {
       payload['Computer Team Size'] = teamSizeField.selectedOptions[0].textContent.trim();
     }
     payload['Form Type']='ATechSpot Universal Client Onboarding';
