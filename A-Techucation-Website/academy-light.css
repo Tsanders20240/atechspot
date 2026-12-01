@@ -1,0 +1,54 @@
+.academy-light {
+  --academy-text: #122641;
+  --academy-muted: #485669;
+  --academy-line: #d7dfe7;
+  --academy-blue: #28516e;
+  --academy-red: #a72b36;
+  background: #fff;
+  color: var(--academy-text);
+  color-scheme: light;
+}
+
+.academy-light :is(.topbar, .proofStrip, .darkSection, .helpChoice, .ecosystemSection) {
+  background: #edf4f9;
+  color: var(--academy-text);
+  border-color: var(--academy-line);
+}
+
+.academy-light :is(.site-header, .hero, .footer) {
+  background: #fff;
+  color: var(--academy-text);
+  border-color: var(--academy-line);
+}
+
+.academy-light .hero { min-height: auto; }
+.academy-light .hero h1,
+.academy-light .sectionHead h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+.academy-light .hero h1 { font-size: clamp(2.95rem, 6vw, 5.3rem); }
+.academy-light .hero h1 span { color: var(--academy-text); }
+.academy-light :is(.topbar a, .site-header .links > a:not(.btn), .footer a, .footer h3) { color: var(--academy-text); }
+.academy-light :is(.hero .lead, .hero .trust, .footer p, .academySignature, .assistantCard p, .helpCard p) { color: var(--academy-muted); }
+.academy-light .site-header .links > a:not(.btn):hover,
+.academy-light .footer a:hover { color: var(--academy-blue); text-decoration: underline; }
+
+.academy-light :is(.hero .eyebrow, .academyHeroBadge, .site-header .brand::after, .academyPathRail a b, .academySignature b, .helpCard > span) { color: var(--academy-red); }
+.academy-light :is(.academyHeroBadge, .site-header .brand::after, .hero .trust span, .academyPathRail a) { background: #f5f8fb; border-color: var(--academy-line); }
+.academy-light .academyHeroBadge::before { background: #122641; color: #fff; }
+.academy-light .academyPathRail a,
+.academy-light .helpCard b { color: var(--academy-text); }
+
+.academy-light :is(.heroDashboard, .schoolCard, .priceCard.featured) { box-shadow: 0 14px 36px #12264113; }
+.academy-light :is(.proofGrid div, .assistantCard, .helpCard, .helpCard.urgent) { background: #fff; border-color: var(--academy-line) !important; }
+.academy-light .proofGrid b { color: var(--academy-text); }
+.academy-light .proofGrid span { color: var(--academy-muted); }
+.academy-light .softSection { background: #f7f9fb; }
+
+.academy-light :is(.btn.primary, .btn.blue) { background: #122641; color: #fff; border-color: #122641; box-shadow: none; }
+.academy-light :is(.hero .btn.glass, .ecosystemSection .btn.outlineLight, .menuBtn) { background: #fff; color: var(--academy-text); border-color: #8794a3; }
+.academy-light :focus-visible { outline: 3px solid #a72b36; outline-offset: 4px; }
+.academy-light .preview-contact-note { margin-bottom: 1rem; }
+.academy-light .preview-contact-note a { color: var(--academy-blue); text-decoration: underline; }

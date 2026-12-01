@@ -1,0 +1,47 @@
+.remote-care-light {
+  --sys-bg: #fff;
+  --sys-text: #122641;
+  --sys-ink: #122641;
+  --sys-muted: #485669;
+  --sys-cyan: #a72b36;
+  --sys-line: #d7dfe7;
+  color-scheme: light;
+  background: #fff;
+  color: var(--sys-ink);
+}
+
+.remote-care-light .hub-header { background: #fff; }
+.remote-care-light .care-hero { background: #fff; border-color: var(--sys-line); }
+.remote-care-light .care-hero h1 {
+  font: 500 clamp(2.8rem, 6vw, 5.2rem)/1.04 Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
+}
+.remote-care-light .care-hero h1 em { color: inherit; }
+.remote-care-light .care-hero p,
+.remote-care-light .care-hero aside li { color: var(--sys-muted); }
+.remote-care-light .care-hero aside {
+  background: #edf4f9;
+  border-color: var(--sys-line);
+  box-shadow: none;
+}
+.remote-care-light :is(.care-hero aside small, .care-card small, .care-process .care-card::before) { color: #a72b36; }
+.remote-care-light .care-section { background: #fff; border-bottom: 1px solid var(--sys-line); }
+.remote-care-light .care-section.alt { background: #f5f8fb; }
+.remote-care-light .care-section h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+.remote-care-light .care-safety { background: #edf4f9; border-left-color: #28516e; }
+.remote-care-light :is(.btn-primary, .hub-button:not(.hub-outline)) { background: #122641; border-color: #122641; color: #fff; }
+.remote-care-light :is(.btn-primary:hover, .hub-button:not(.hub-outline):hover) { background: #28516e; }
+.remote-care-light :is(.btn-ghost, .hub-outline) { background: #fff; border-color: #8794a3; color: #122641; }
+.remote-care-light a:not(.btn):not(.hub-button) { color: #28516e; }
+.remote-care-light :focus-visible { outline: 3px solid #a72b36; outline-offset: 3px; }
+
+.remote-care-light footer {
+  background: #fff;
+  border-top: 1px solid var(--sys-line);
+  color: var(--sys-ink);
+}
+.remote-care-light footer :is(p, h3, small, span) { color: var(--sys-muted); }
+
+@media (max-width: 650px) {
+  .remote-care-light .care-hero .hub-button { width: 100%; }
+}
