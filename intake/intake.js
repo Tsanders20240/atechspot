@@ -14,7 +14,19 @@
   let sending=false;
 
   const query=new URLSearchParams(location.search);
-  const selectedTopic=query.get('topic');
+  const teamSizeGroup = document.getElementById('computerTeamSize');
+  const teamSizeField = teamSizeGroup?.querySelector('select');
+  const requestedTeamSize = query.get('team_size');
+  const selectedSizeOption = [...(teamSizeField?.options ?? [])].find(option => option.value === requestedTeamSize);
+  const selectedTopic = query.get('topic') || (selectedSizeOption ? 'Business Computer Sales and Setup' : null);
+
+  if (selectedSizeOption) {
+    teamSizeGroup.hidden = false;
+    teamSizeField.disabled = false;
+    teamSizeField.value = selectedSizeOption.value;
+    const businessPath = form.querySelector('input[name="Ecosystem Path"][value="Business and Professional Services"]');
+    if (businessPath) businessPath.checked = true;
+  }
   const supportPath=form.querySelector('input[name="Ecosystem Path"][value="Technical Support and Troubleshooting"]');
   if(selectedTopic==='Remote Technical Support'&&supportPath)supportPath.checked=true;
   if(selectedTopic){
@@ -71,6 +83,7 @@
 
   function recommendation(){
     const goal=value('Topic'),budget=value('Budget Range');
+    if(goal==='Business Computer Sales and Setup')return['Business Computer Quote','We’ll review your team size, equipment needs and installation timeline for an itemized quote.'];
     if(goal==='Remote Technical Support'||value('Ecosystem Path')==='Technical Support and Troubleshooting')return['Technical Support Review','We’ll review the issue, confirm whether remote help is appropriate and explain the scope and fee before work begins.'];
     if(budget.includes('low-cost')||goal.includes('Learn AI'))return['AI Readiness & Learning Plan','A guided skills assessment will identify the right coaching, class or self-paced learning path.'];
     if(goal.includes('Executive')||budget.includes('$5,000')||budget.includes('$15,000'))return['Executive Growth Review','A deeper strategy review will prioritize the revenue, technology and operating systems to address first.'];
@@ -83,6 +96,9 @@
     document.getElementById('recommendationTitle').textContent=rec[0];
     document.getElementById('recommendationCopy').textContent=rec[1];
     const rows=[['Ecosystem path',value('Ecosystem Path')],['Primary goal',value('Topic')],['Main outcome',value('Primary Business Outcome')],['Current stage',value('Current Stage')],['Timeline',value('Preferred Timeframe')],['Investment',value('Budget Range')],['Support preference',value('Preferred Support')],['Client',value('Full Name')],['Business',value('Business or Organization')||'Not provided'],['Email',value('Email')],['Phone',value('Phone')]];
+    if (teamSizeField && !teamSizeField.disabled) {
+      rows.splice(2, 0, ['Team size for computer setup', teamSizeField.selectedOptions[0].textContent]);
+    }
     document.getElementById('intakeReview').innerHTML=rows.map(row=>'<div><small>'+row[0]+'</small><b>'+safe(row[1])+'</b></div>').join('');
   }
 
@@ -111,6 +127,9 @@
     if(status){status.textContent='Sending your assessment securely to ATechSpot…';status.removeAttribute('data-error')}
 
     const payload=Object.fromEntries(new FormData(form).entries());
+    if (teamSizeField && !teamSizeField.disabled) {
+      payload['Computer Team Size'] = teamSizeField.selectedOptions[0].textContent.trim();
+    }
     payload['Form Type']='ATechSpot Universal Client Onboarding';
 
     try{

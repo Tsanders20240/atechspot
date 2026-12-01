@@ -14,3 +14,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.computer-options li .hub-button {
+  align-self: flex-start;
+  margin-top: auto;
+}
