@@ -175,7 +175,7 @@
         window.gtag('event','generate_lead',{form_type:'ATechSpot Universal Client Onboarding',page_location:location.href});
       }
       if(status)status.textContent=result.message||'Your assessment was received successfully.';
-      location.assign('/intake/thank-you/');
+      location.assign(result.confirmationSent === false ? '/intake/thank-you/?receipt=unavailable' : '/intake/thank-you/');
     }catch(error){
       console.error('ATechSpot secure intake delivery error',error);
       if(status){status.textContent=error.message||'We could not send your assessment right now. Please try again shortly or call (713) 396-2993.';status.setAttribute('data-error','true')}
