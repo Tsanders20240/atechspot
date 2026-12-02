@@ -14,6 +14,16 @@
   let sending=false;
 
   const query=new URLSearchParams(location.search);
+  const attribution = Object.fromEntries([
+    ['Lead Source', 'utm_source'],
+    ['Lead Medium', 'utm_medium'],
+    ['Campaign', 'utm_campaign'],
+    ['Campaign Content', 'utm_content'],
+    ['Campaign Term', 'utm_term']
+  ].flatMap(([field, parameter]) => {
+    const value = query.get(parameter)?.trim().slice(0, 120);
+    return value ? [[field, value]] : [];
+  }));
   const computerQuoteTopic = 'Business Computer Sales and Setup';
   const goal = form.elements.namedItem('Topic');
   const setupFields = document.getElementById('computerSetupFields');
@@ -154,7 +164,7 @@
     submit.textContent='Sending securely…';
     if(status){status.textContent=isComputerQuote()?'Sending your computer setup quote request…':'Sending your assessment securely to ATechSpot…';status.removeAttribute('data-error')}
 
-    const payload=Object.fromEntries(new FormData(form).entries());
+    const payload = { ...Object.fromEntries(new FormData(form).entries()), ...attribution };
     if (isComputerQuote() && teamSizeField.value) {
       payload['Computer Team Size'] = teamSizeField.selectedOptions[0].textContent.trim();
     }
